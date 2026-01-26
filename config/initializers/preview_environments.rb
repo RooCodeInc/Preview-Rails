@@ -12,8 +12,11 @@
 
 if ENV['ROO_WEB_HOST'].present?
   Rails.application.configure do
+    # Allow requests from the preview environment host
+    preview_host = URI.parse(ENV['ROO_WEB_HOST']).host
+    config.hosts << preview_host
+
     # Allow WebSocket connections from the preview environment host
-    # (Action Cable uses same-origin /cable path by default, which works fine)
     config.action_cable.allowed_request_origins = [ENV['ROO_WEB_HOST']]
   end
 end

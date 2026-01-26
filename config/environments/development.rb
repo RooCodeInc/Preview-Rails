@@ -29,4 +29,9 @@ Rails.application.configure do
 
   config.action_cable.url = ENV["ACTION_CABLE_URL"] if ENV["ACTION_CABLE_URL"].present?
   config.action_cable.allowed_request_origins = ENV["ALLOWED_ORIGINS"]&.split(",") if ENV["ALLOWED_ORIGINS"].present?
+
+  # Allow iframe embedding for Roo Code Cloud preview panel.
+  if ENV['ROO_WEB_HOST'].present?
+    config.action_dispatch.default_headers.delete('X-Frame-Options')
+  end
 end

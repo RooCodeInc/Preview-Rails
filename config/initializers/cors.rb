@@ -1,5 +1,3 @@
-# frozen_string_literal: true
-
 Rails.application.config.middleware.insert_before 0, Rack::Cors do
   allow do
     # In preview environments, ROO_WEB_HOST contains the public URL.
@@ -12,8 +10,8 @@ Rails.application.config.middleware.insert_before 0, Rack::Cors do
 
     origins allowed
 
-    resource '*',
-             headers: :any,
-             methods: %i[get post put patch delete options head]
+    resource "*",
+      headers: :any,
+      methods: [:get, :post, :put, :patch, :delete, :options, :head]
   end
 end
